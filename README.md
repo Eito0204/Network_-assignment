@@ -9,10 +9,18 @@ $ python3 mytftp.py host [-p port] [get|put] filename
 ```
 
 ```
-$ python3 mytftp.py 203.250.133.88 get tftp.conf
-$ python3 mytftp.py 203.250.133.88 put tftp.txt
-$ python3 mytftp.py genie.pcu.ac.kr -p 9988 put tftp.txt
+python3 mytftp.py 203.250.133.88 get tftp.conf         # 다운로드
+cat tftp.conf                                          # 받은 내용 확인
+python3 mytftp.py 203.250.133.88 put tftp.txt          # 업로드
+python3 mytftp.py 203.250.133.88 get nothing.txt       # File not found
+python3 mytftp.py 203.250.133.88 put tftp.txt          # 같은 파일 다시 업로드 (File already exists)
+python3 mytftp.py genie.pcu.ac.kr get tftp.conf        # 도메인 이름으로 실행
+python3 mytftp.py 203.250.133.88 -p 9988 put tftp.txt  # 포트 옵션 (서버 포트를 지정할 때)
+python3 mytftp.py 203.250.133.88 -p 9 get tftp.conf    # 서버 무응답 처리 (재전송 5회 후 종료)
 ```
+
+> 위 예시의 파일 이름과 포트 번호는 서버 설정에 따라 다를 수 있습니다.
+> `File already exists`는 서버가 이미 있는 파일의 업로드를 거부하는 설정일 때 나타납니다.
 
 - `host`: 도메인네임 또는 IP 주소
 - `-p port`: 서버 포트 (기본값 69)
